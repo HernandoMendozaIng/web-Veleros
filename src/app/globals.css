@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #102625;
+  --color-ink-soft: #3d5a58;
+  --color-teal: #0f7a76;
+  --color-teal-dark: #0a5b58;
+  --color-teal-light: #e5f2ef;
+  --color-sand: #faf6ee;
+  --color-sand-dark: #f0e6d2;
+  --color-coral: #e85c78;
+  --color-gold: #e2a23c;
+  --color-terracotta: #bf5432;
+  --color-cream: #ffffff;
+  /* Acento inspirado en los murales tropicales pintados a mano del hotel
+     (flores hibisco magenta sobre paredes menta/turquesa). Se usa con
+     moderación: es el guiño a la identidad real de Veleros, no la paleta
+     base del sitio. */
+  --color-flora: #c22a72;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-teal: var(--color-teal);
+  --color-teal-dark: var(--color-teal-dark);
+  --color-teal-light: var(--color-teal-light);
+  --color-sand: var(--color-sand);
+  --color-sand-dark: var(--color-sand-dark);
+  --color-coral: var(--color-coral);
+  --color-gold: var(--color-gold);
+  --color-terracotta: var(--color-terracotta);
+  --color-cream: var(--color-cream);
+  --color-flora: var(--color-flora);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-jakarta);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* "Liquid glass": vidrio esmerilado translúcido sobre fotografías (header,
+   barra de reserva del hero, CTA fijo en móvil). Tinte turquesa (el color de
+   marca real del hotel) en vez de un oscuro neutro, para que el vidrio tenga
+   identidad propia y no solo "vidrio ahumado" genérico — conserva el mismo
+   contraste para el texto claro sin importar qué tan brillante sea la foto
+   detrás (es la corrección al problema de contraste del header). */
+.glass-dark {
+  background: rgba(10, 60, 58, 0.42);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(180, 235, 228, 0.22);
+  box-shadow:
+    0 8px 32px rgba(6, 30, 29, 0.25),
+    inset 0 1px 0 rgba(210, 245, 240, 0.12);
+}
+
+/* Variante de .glass-dark solo para el header sobre el hero: degradado
+   vertical de abajo (azul noche) hacia arriba (teal de marca), en vez de
+   un tinte plano. Mismo tratamiento de vidrio (blur, borde, sombra). */
+.glass-hero {
+  background: linear-gradient(
+    to top,
+    rgba(9, 20, 41, 0.58) 0%,
+    rgba(15, 35, 64, 0.5) 45%,
+    rgba(10, 60, 58, 0.42) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(180, 235, 228, 0.22);
+  box-shadow:
+    0 8px 32px rgba(6, 30, 29, 0.25),
+    inset 0 1px 0 rgba(210, 245, 240, 0.12);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 8px 32px rgba(16, 38, 37, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Vidrio anidado: para "opciones" individuales dentro de una barra
+   .glass-dark ya existente (vidrio sobre vidrio, con más profundidad). */
+.glass-chip {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.glass-chip:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+/* Foco de teclado: más marcado que el hover a propósito — es la única
+   pista visual de qué campo está activo cuando se navega con Tab sobre
+   una foto, así que no puede ser tan sutil como el hover de mouse. */
+.glass-chip:focus-within {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 251, 235, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 3px rgba(255, 251, 235, 0.25);
+}
+
+body {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* Solo para el titular del hero de inicio — una serif itálica más
+   expresiva que la `.font-display` del resto del sitio. Deliberadamente
+   aislada a esta clase para no cambiar la tipografía de ningún otro
+   encabezado (PageHero, secciones, CTA final, etc.). */
+.font-hero {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
