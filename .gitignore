@@ -32,3 +32,10 @@ next-env.d.ts
 .claude/
 .agents/
 skills-lock.json
+
+# Documentos comerciales internos (no son código de la app)
+/propuesta-comercial/
+
+# Notas locales del editor
+CLAUDE.md
+AGENTS.md
